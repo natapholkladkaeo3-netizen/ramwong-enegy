@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>รำวงวัดพลังงาน</title>
-<meta name="claude:search" content="เว็บแอพภาษาไทยที่ใช้กล้องโทรศัพท์เลือกท่ารำวงได้ 5 ท่า จับท่าเป็นโครงร่าง skeleton แบบเรียลไทม์ แล้วประเมินพลังงานที่ใช้เป็นกิโลแคลอรี ค่า MET และจำนวนครั้งของแต่ละท่า ใช้กล้องสดหรือเลือกวิดีโอก็ได้ มีประวัติการรำ หน้าตาสีชมพูม่วงแบบโปสเตอร์รำวงเพื่อสุขภาพ Pose tracking dance calorie counter.">
+<meta name="claude:search" content="เว็บแอพภาษาไทยที่ใช้กล้องโทรศัพท์เลือกท่ารำวงได้ 5 ท่า จับท่าเป็นโครงร่าง skeleton แบบเรียลไทม์ แล้วประเมินพลังงานที่ใช้เป็นกิโลแคลอรี ค่า MET และจำนวนครั้งของแต่ละท่า มีกล่องสรุปพลังงานวันนี้เทียบกับที่ควรใช้ตามอายุ ใช้กล้องสดหรือเลือกวิดีโอก็ได้ เบลอใบหน้าผู้รำบนจอ มีประวัติการรำ หน้าตาสีชมพูม่วงแบบโปสเตอร์รำวงเพื่อสุขภาพ Pose tracking dance calorie counter.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap">
 <style>
@@ -32,13 +32,17 @@ input,select{font:inherit;width:100%;min-height:50px;padding:8px 12px;border:2px
 #set label{display:grid;gap:3px;font-weight:500;font-size:16px}#set .w{grid-column:1/-1}
 #set .go{font-size:22px;min-height:64px}#msg{background:var(--pale);border-radius:12px;padding:10px 14px}
 #set small{font-size:14px;line-height:1.5}
-#moves{grid-column:1/-1;font:500 22px/1.4 Mitr,sans-serif;display:grid;gap:6px;max-width:560px}#move{font-size:22px;min-height:62px;border:0;border-radius:14px;padding-inline:16px}
+#moves{grid-column:1/-1;font:500 22px/1.4 Mitr,sans-serif;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:end;max-width:620px}#moves>select,#adv{grid-column:1/-1}#today{background:#fff;color:var(--ink);border-radius:16px;padding:8px 14px 10px;font:500 16px/1.5 Anuphan,sans-serif;justify-self:end;width:100%;max-width:380px}#today div{display:flex;justify-content:space-between;gap:8px}#today b{font:600 18px/1.35 Mitr,sans-serif;white-space:nowrap}#today i{display:block;height:8px;border-radius:4px;background:#ead3f1;overflow:hidden;margin-top:5px}#today i i{margin:0;background:var(--pink);border-radius:0;width:0}#adv{font:400 16px/1.55 Anuphan,sans-serif;max-width:none}#adv b{font-weight:600}#adv span{display:block;font-weight:600;color:var(--sash)}@media(max-width:480px){#moves{column-gap:10px}#moves label{font-size:20px}#today{padding-inline:11px;font-size:14px}#today b{font-size:16px}#today div{gap:4px}#today span{white-space:nowrap}}
+#move{font-size:22px;min-height:62px;border:0;border-radius:14px;padding-inline:16px}
 #top :focus-visible{outline-color:#fff}#set :focus-visible{outline-color:var(--joint)}
 @media(max-width:800px){#top .in{grid-template-columns:minmax(0,1fr)}#show{min-height:300px}}
 </style>
 <section class="band" id="top"><div class="in">
   <header style="grid-column:1/-1;margin:0"><h1>รำวงวัดพลังงาน</h1><p>เลือกท่า ตั้งโทรศัพท์ให้เห็นทั้งตัว แล้วรำได้เลย แอพจับโครงร่างและคำนวณพลังงานที่ใช้ให้ทันที</p></header>
-  <label id="moves">เลือกท่ารำ<select id="move"><option value="wai">ท่าไหว้สวัสดี</option><option value="sway">ท่ารำส่ายมือ</option><option value="powder">ท่าชักแป้งผัดหน้า</option><option value="lift">ท่ารำยกแขน</option><option value="la">ท่ารำลา</option></select></label>
+  <div id="moves"><label for="move">เลือกท่ารำ</label>
+    <div id="today" role="status"><div><span>วันนี้ ใช้พลังงานไป</span><b id="tk"></b></div><div><span>ควรจะใช้</span><b id="tg"></b></div><i><i id="tb"></i></i></div>
+    <select id="move"><option value="wai">ท่าไหว้สวัสดี</option><option value="sway">ท่ารำส่ายมือ</option><option value="powder">ท่าชักแป้งผัดหน้า</option><option value="lift">ท่ารำยกแขน</option><option value="la">ท่ารำลา</option></select>
+    <p id="adv"></p></div>
   <div style="display:flex;flex-direction:column">
     <div id="show" style="flex:1"><canvas id="demo" role="img" aria-label="โครงร่างตัวอย่างของท่าที่เลือก"></canvas><small id="dn"></small></div>
   </div>
@@ -55,7 +59,7 @@ input,select{font:inherit;width:100%;min-height:50px;padding:8px 12px;border:2px
     <button class="go w" type="submit">เปิดกล้อง เริ่มรำ</button>
     <button class="alt w" type="button" id="pick">ถ่ายหรือเลือกวิดีโอแทน</button>
     <input type="file" id="file" accept="video/*" hidden aria-label="เลือกวิดีโอ">
-    <small class="w">ภาพประมวลผลในเครื่องนี้เท่านั้น ไม่ส่งออกและไม่บันทึกภาพ</small>
+    <small class="w">ใบหน้าผู้รำถูกเบลอบนจอ ภาพประมวลผลในเครื่องนี้เท่านั้น ไม่ส่งออกและไม่บันทึกภาพ</small>
   </form>
 </div></section>
 
@@ -104,6 +108,7 @@ details{border-top:2px solid var(--pale);padding:12px 0}summary{cursor:pointer;f
       <li>การเคลื่อนไหว: หางานที่ใช้ยกและเร่งแขน ขา ลำตัว จากตำแหน่งข้อต่อและมวลแต่ละส่วน แล้วหารด้วยประสิทธิภาพของกล้ามเนื้อ (ยก 25% ผ่อนลง 120%)</li>
       <li>กล้องเห็นเฉพาะระนาบภาพ จึงไม่นับการขยับเข้า-ออกจากกล้องและแรงเกร็งค้าง ค่าที่ได้จึงมักต่ำกว่าจริง</li></ul>
       <p>สูตรนี้ยังไม่ได้ทดสอบเทียบกับเครื่องวัดก๊าซหายใจ ใช้ดูแนวโน้มและเปรียบเทียบแต่ละครั้ง ไม่ใช้วินิจฉัยหรือกำหนดการรักษา</p></details>
+    <details><summary>ตัวเลข “ควรจะใช้” มาจากไหน</summary><p>คิดจากเวลาที่องค์การอนามัยโลก (WHO) แนะนำตามช่วงอายุ คูณน้ำหนักตัวและความหนักระดับปานกลาง (3 MET) ผู้ที่อายุ 60 ปีขึ้นไปใช้ค่าต่ำกว่า เพราะร่างกายขณะพักใช้พลังงานน้อยลง</p><p>เป็นเป้าหมายต่อวันในวันที่ออกกำลัง ไม่ใช่พลังงานทั้งหมดที่ร่างกายใช้ใน 1 วัน ยอด “วันนี้” นับเฉพาะการรำผ่านแอพในเครื่องนี้ แยกตามชื่อผู้รำ การเดินหรืองานบ้านก็นับเป็นการออกแรงได้เช่นกัน</p><p>ผู้มีโรคประจำตัวหรือเพิ่งเจ็บป่วย ควรถามแพทย์หรือเจ้าหน้าที่ รพ.สต. ก่อนเพิ่มการออกแรง</p></details>
     <details><summary>ปรับเทียบและความละเอียด</summary><div style="display:grid;gap:12px;padding-top:8px">
       <label>ตัวคูณพลังงานจากการเคลื่อนไหว (ปกติ 1)<input id="cal" type="number" min="0.3" max="5" step="0.1" value="1" inputmode="decimal"></label>
       <label>โมเดลจับท่าทาง<select id="model"><option value="0">เร็ว (เหมาะกับโทรศัพท์ทั่วไป)</option><option value="1">ละเอียด (เครื่องแรง)</option></select></label></div></details></div>
@@ -111,17 +116,18 @@ details{border-top:2px solid var(--pale);padding:12px 0}summary{cursor:pointer;f
 
 <style>
 #live{position:fixed;inset:0;z-index:20;background:#1b0628;color:#fff;overflow:hidden}
-#live video,#live canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#live.mir video,#live.mir canvas{transform:scaleX(-1)}#live.bones video{opacity:0}
+#live video,#live canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#live.mir video,#live.mir canvas{transform:scaleX(-1)}#live video{opacity:0}
 #hud{position:absolute;inset:0 0 auto;padding:12px 16px 40px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:linear-gradient(#1b0628e6,#1b062800)}
 #hud .num{font-size:clamp(56px,15vw,120px);line-height:1;font-variant-numeric:tabular-nums}#hud div div{font-size:clamp(18px,4vw,26px)}#hud .r{text-align:right;font-variant-numeric:tabular-nums}#hud .r b{font:500 clamp(28px,7vw,52px)/1.15 Mitr,sans-serif}
 #tell{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);text-align:center;font:500 clamp(26px,6vw,48px)/1.3 Mitr,sans-serif;text-shadow:0 2px 12px #000;pointer-events:none}#tell.n{font-size:160px}
 #ctl{position:absolute;inset:auto 0 0;padding:30px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:linear-gradient(#1b062800,#1b0628e6)}#ctl .btn{background:#ffffff2b;color:#fff}#ctl #stop{background:var(--sash);color:var(--ink);padding-inline:36px}
-#guide{position:absolute;left:16px;bottom:108px;width:clamp(84px,13vw,150px);border-radius:12px;border:3px solid #fff}#live #hud #ln{font-size:18px;color:var(--sash)}
+#guide{position:absolute;left:16px;bottom:108px;width:clamp(84px,13vw,150px);border-radius:12px;border:3px solid #fff}#flip{position:absolute;right:16px;bottom:112px;background:#fff;color:var(--ink);padding-inline:18px}#live #hud #ln{font-size:18px;color:var(--sash)}
 #prog{position:absolute;left:0;bottom:0;height:8px;background:var(--bone);width:0}
 </style>
 <div id="live" hidden role="dialog" aria-label="กำลังจับท่ารำ"><video id="v" playsinline muted></video><canvas id="c"></canvas>
   <div id="hud"><div><span class="num" id="lk">0.0</span><div>กิโลแคลอรี</div><div id="ln"></div></div><div class="r"><b id="lt">0:00</b><div id="lm">0.0 MET</div><div id="ls"></div></div></div>
   <img id="guide" alt=""><div id="tell" role="status"></div>
+  <button class="btn" id="flip" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5"/></svg>หมุนกล้อง</button>
   <div id="ctl"><button class="btn" id="bone">ซ่อนภาพจริง</button><button id="stop">หยุดและดูผล</button></div><div id="prog"></div></div>
 
 <script src="energy.js"></script>
@@ -142,18 +148,38 @@ function show(){const k=mv(),m=MOVES[k],li=a=>a.map(x=>`<li>${x}</li>`).join('')
   $('dn').textContent='ตัวอย่าง'+m.n;$('mt').textContent=m.n;$('strip').innerHTML=m.s.map((x,i)=>`<figure><img src="${k}${i+1}.jpg" alt="ภาพขั้นที่ ${i+1}"><figcaption>${i+1}. ${x}</figcaption></figure>`).join('');$('good').innerHTML=li(m.g);$('tips').innerHTML=li(m.t);$('dur').textContent='ประมาณ '+m.d}
 show();
 $('move').addEventListener('change',()=>{$('goal').value=MOVES[mv()].goal;$('goal').dispatchEvent(new Event('input'));show();if(still)demo(0)});
+/* สรุปวันนี้และคำแนะนำตามอายุ: เป้าหมาย = 3 MET (ระดับปานกลาง) x น้ำหนัก x เวลาที่แนะนำต่อวัน
+   อายุ 60 ปีขึ้นไปใช้ฐานออกซิเจนขณะพัก 2.7 แทน 3.5 มล./กก./นาที ตาม Older Adult Compendium */
+function plan(){
+  const a=+$('age').value,kg=+$('weight').value,ok=a>=10&&a<=110&&kg>=25&&kg<=200;if(!ok)return null;
+  const min=a<18?60:30;return{a,min,k:3*(a>=60?2.7/3.5:1)*kg*min/60,
+    t:a<18?'ควรเคลื่อนไหวระดับปานกลางถึงหนัก วันละ 60 นาที ทุกวัน':a<60?'ควรออกแรงระดับปานกลาง วันละ 30 นาที สัปดาห์ละ 5 วัน และฝึกกล้ามเนื้ออย่างน้อย 2 วัน':'ควรออกแรงระดับปานกลาง วันละ 30 นาที สัปดาห์ละ 5 วัน พร้อมฝึกกล้ามเนื้อ 2 วัน และฝึกการทรงตัว 3 วัน แบ่งรำเป็นช่วงสั้น ๆ ได้ ทำเท่าที่ไหว'}
+}
+function today(){
+  const d=new Date().toDateString(),n=$('name').value.trim(),L=store.get('ram-log',[]).filter(o=>(o.name||'')===n&&new Date(o.at).toDateString()===d);
+  const k=L.reduce((x,o)=>x+o.k,0),sec=L.reduce((x,o)=>x+o.s,0),p=plan();
+  $('tk').textContent=k.toFixed(1)+' kcal';$('tg').textContent=p?Math.round(p.k)+' kcal':'– kcal';$('tb').style.width=(p?Math.min(100,k/p.k*100):0)+'%';
+  const b=document.createElement('b');b.textContent=p?(n?n+' ':'')+'อายุ '+p.a+' ปี ':'';
+  let more='';if(p&&k>=p.k)more='วันนี้ครบตามที่แนะนำแล้ว';else if(p&&sec>=30)more='วันนี้เหลืออีก '+Math.ceil(p.k-k)+' kcal หรือรำอีกประมาณ '+Math.ceil((p.k-k)/(k/sec)/60)+' นาทีในความหนักเท่าเดิม';
+  const m=document.createElement('span');m.textContent=more;$('adv').replaceChildren(b,p?p.t:'ใส่อายุและน้ำหนักให้ครบ เพื่อดูคำแนะนำ',m);
+  return p&&{k,p};
+}
+for(const f of['name','age','weight'])$(f).addEventListener('input',today);
+document.addEventListener('visibilitychange',()=>document.hidden||today());today();
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
 /* วาดโครงร่าง: เส้นฟ้า ข้อต่อน้ำเงินขอบขาว */
 const LINES=[[11,12],[11,13],[13,15],[15,19],[12,14],[14,16],[16,20],[23,24],[23,25],[25,27],[27,31],[24,26],[26,28],[28,32]],JOINTS=[[11,1],[12,1],[13,.8],[14,.8],[15,.8],[16,.8],[23,1],[24,1],[25,1],[26,1],[27,.8],[28,.8]];
+/* วงกลมศีรษะ: ใช้ค่ามากสุดจากความกว้างไหล่ ลำตัว และระยะหู ให้คลุมหน้าแม้หันข้างหรือเข้าใกล้กล้อง */
+function head(lm,map){const P=i=>map(lm[i]),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),m=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),h=P(0);return{x:h.x,y:h.y,R:Math.max(D(P(11),P(12))*.33,D(m(P(11),P(12)),m(P(23),P(24)))*.25,D(P(7),P(8))*.85)}}
 function bones(g,lm,map,r){
   const ok=i=>(lm[i].visibility??1)>.5,P=i=>map(lm[i]),m=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
   g.lineCap='round';g.strokeStyle='#22e6ee';g.lineWidth=r*.55;
   const ln=(a,b)=>{g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()};
   for(const[a,b]of LINES)if(ok(a)&&ok(b))ln(P(a),P(b));
   if([11,12,23,24].every(ok))ln(m(P(11),P(12)),m(P(23),P(24)));
-  if(ok(0)&&ok(11)&&ok(12)){const n=m(P(11),P(12)),h=P(0),R=Math.hypot(P(11).x-P(12).x,P(11).y-P(12).y)*.33;g.beginPath();g.arc(h.x,h.y,R,0,7);g.stroke();const d=Math.hypot(n.x-h.x,n.y-h.y)||1;ln(n,{x:h.x+(n.x-h.x)*R/d,y:h.y+(n.y-h.y)*R/d})}
+  if(ok(0)&&ok(11)&&ok(12)){const n=m(P(11),P(12)),h=head(lm,map),R=h.R;g.beginPath();g.arc(h.x,h.y,R,0,7);g.stroke();const d=Math.hypot(n.x-h.x,n.y-h.y)||1;ln(n,{x:h.x+(n.x-h.x)*R/d,y:h.y+(n.y-h.y)*R/d})}
   for(const[i,k]of JOINTS)if(ok(i)){const p=P(i);for(const[c,f]of[['#1673ff',1],['#fff',.72],['#1673ff',.42]]){g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,r*k*f,0,7);g.fill()}}
 }
 function fit(cv){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.clearRect(0,0,w,h);return[g,w,h]}
@@ -177,18 +203,63 @@ async function load(tell){
     tell('กำลังโหลดตัวจับท่าทาง');
     await Promise.all(Object.keys(list).map(async f=>{const r=await fetch(''+f);if(!r.ok)throw Error('โหลดโมเดลไม่สำเร็จ');const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;tell('กำลังโหลดตัวจับท่าทาง '+Math.min(got/1e6,all).toFixed(1)+' จาก '+all.toFixed(1)+' MB')}}));
     if(!window.Pose)await script('pose.js');
-    pose=new Pose({locateFile:f=>''+f});pose.onResults(r=>onPose&&onPose(r.poseLandmarks));
+    pose=new Pose({locateFile:f=>''+f});pose.onResults(r=>onPose&&onPose(r.poseLandmarks,r.image));
   }
   if(poseModel!==m){pose.setOptions({modelComplexity:m,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.6,minTrackingConfidence:.6});poseModel=m}
   tell('กำลังเตรียมตัวจับท่าทาง');await pose.initialize();
 }
 
+/* ภาพจากกล้องวาดลง canvas พร้อมเบลอหน้า ใช้เฟรมเดียวกับที่จับท่า วงเบลอจึงไม่ตามหลังใบหน้า */
+const frame=document.createElement('canvas'),tiny=document.createElement('canvas'),mid=document.createElement('canvas');
+function keep(img){const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*k),h=Math.round(v.videoHeight*k);if(frame.width!==w||frame.height!==h){frame.width=w;frame.height=h}frame.getContext('2d').drawImage(img,0,0,w,h)}
+/* ย่อภาพเหลือไม่กี่จุดแล้วขยายกลับ: เบลอได้ทุกเครื่อง รวม Safari รุ่นที่ไม่มี canvas filter */
+function smear(g,sx,sy,sw,sh,dx,dy,dw,dh,nx,ny){
+  mid.width=nx*4;mid.height=ny*4;tiny.width=nx;tiny.height=ny;const a=mid.getContext('2d'),b=tiny.getContext('2d');
+  a.fillStyle=b.fillStyle='#b98f86';a.fillRect(0,0,nx*4,ny*4);a.imageSmoothingQuality='high';a.drawImage(frame,sx,sy,sw,sh,0,0,nx*4,ny*4);b.drawImage(mid,0,0,nx,ny);
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(tiny,dx,dy,dw,dh)}
+/* ตำแหน่งหน้าไว้ใจได้ไหม: โครงร่างยุบผิดสัดส่วน (หันข้างหรือจับหลุด) หรือศีรษะกระโดดเร็วเกิน ให้เบลอทั้งภาพชั่วครู่ */
+let seen=null,unsure=0;
+function sure(lm){
+  const now=performance.now();if(!lm){seen=null;return false}
+  const M=p=>({x:p.x*frame.width,y:p.y*frame.height}),P=i=>M(lm[i]),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),m=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),c=head(lm,M),T=D(m(P(11),P(12)),m(P(23),P(24)))||1;
+  if(D(P(11),P(12))/T<.42||D(P(7),P(8))/T<.15||(seen&&D(c,seen)>c.R*.6))unsure=now+400;
+  seen=c;return now>unsure;
+}
+function paint(g,lm,x,y,w,h){
+  const ok=sure(lm);if($('live').classList.contains('bones'))return;
+  if(!ok){smear(g,0,0,frame.width,frame.height,x,y,w,h,24,Math.max(1,Math.round(24*h/w)));return} /* หาใบหน้าไม่เจอหรือไม่แน่ใจ เบลอทั้งภาพไว้ก่อน */
+  g.drawImage(frame,x,y,w,h);
+  const c=head(lm,p=>({x:p.x*frame.width,y:p.y*frame.height})),k=w/frame.width,R=c.R*1.06;
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.beginPath();g.arc(x+c.x*k,y+c.y*k,R*k,0,7);g.clip();
+  smear(g,c.x-R,c.y-R,R*2,R*2,x+(c.x-R)*k,y+(c.y-R)*k,R*2*k,R*2*k,6,6);g.restore();
+}
 /* รอบการรำ */
 let run=null,ac=null,url=null;
 const v=$('v');
 const beep=(f=660,d=.15)=>{try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
 const tell=(t,n)=>{if($('tell').textContent!==t)$('tell').textContent=t;$('tell').className=n?'n':''};
 const person=()=>({move:mv(),name:$('name').value.trim(),weight:+$('weight').value,height:+$('height').value,age:+$('age').value,sex:$('sex').value,cal:Math.min(5,Math.max(.3,+$('cal').value||1))});
+/* เปิดกล้องตามเงื่อนไข คืน false ถ้าผู้ใช้กดหยุดไปแล้ว */
+async function camera(r,want){
+  const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{...want,width:{ideal:960},height:{ideal:720}}});
+  if(run!==r){st.getTracks().forEach(t=>t.stop());return false}
+  r.stream=st;st.getVideoTracks()[0].onended=()=>run===r&&r.stream===st&&finish();v.srcObject=st;await v.play();return run===r;
+}
+/* หมุนกล้อง: ต้องปิดตัวเดิมก่อน เพราะโทรศัพท์ส่วนใหญ่เปิดได้ทีละตัว ค่าที่นับไว้ยังอยู่ */
+async function flip(){
+  const r=run;if(!r||!r.stream||r.sw)return;
+  const old=$('cam').value,next=old==='user'?'environment':'user',was=r.stream.getVideoTracks()[0].getSettings();
+  const i=r.cams.findIndex(d=>d.deviceId===was.deviceId),to=was.facingMode||!r.cams[0]?.deviceId?{facingMode:next}:{deviceId:{exact:r.cams[(i+1)%r.cams.length].deviceId}};
+  const look=c=>{$('cam').value=c;$('cam').dispatchEvent(new Event('input'));$('live').classList.toggle('mir',c==='user')};
+  r.sw=true;$('flip').disabled=true;tell('กำลังสลับกล้อง');r.stream.getTracks().forEach(t=>t.stop());fit($('c'));
+  try{if(!await camera(r,to))return;look(next);tell('')}
+  catch{
+    if(run!==r)return;
+    try{if(!await camera(r,was.deviceId?{deviceId:{exact:was.deviceId}}:{facingMode:old}))return;r.note=performance.now();tell('สลับกล้องไม่ได้ ใช้กล้องเดิมต่อ')}
+    catch{if(run!==r)return;if(r.e.active>=3)finish();else{close();say('เปิดกล้องอีกครั้งไม่ได้ กรุณาเริ่มใหม่')}return}
+  }finally{$('flip').disabled=false}
+  r.e.reset();r.e.scale=0;r.c0=r.miss=null;r.n=0;r.sw=false;
+}
 async function start(file){
   if(run||!$('set').reportValidity())return;
   say('');const r=run={p:person(),goal:+$('goal').value,live:!file,state:'load',file};r.e=new Energy(r.p);
@@ -198,10 +269,9 @@ async function start(file){
     if(file){if(url)URL.revokeObjectURL(url);v.srcObject=null;v.src=url=URL.createObjectURL(file);await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(Error('เปิดวิดีโอนี้ไม่ได้ ลองไฟล์ MP4'));v.load()})}
     else{
       if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotAllowedError'});
-      r.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:$('cam').value,width:{ideal:960},height:{ideal:720}}});
-      if(run!==r){r.stream.getTracks().forEach(t=>t.stop());return}
-      v.removeAttribute('src');v.srcObject=r.stream;await v.play();
-      r.stream.getVideoTracks()[0].onended=()=>run===r&&finish();
+      v.removeAttribute('src');if(!await camera(r,{facingMode:$('cam').value}))return;
+      try{r.cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch{r.cams=[]}
+      if(run!==r)return;$('flip').hidden=r.cams.length<2;
     }
     await load(t=>run===r&&tell(t));if(run!==r)return;
     try{r.lock=await navigator.wakeLock?.request('screen')}catch{}
@@ -215,10 +285,10 @@ async function start(file){
 async function loop(r){
   while(run===r){
     const t=r.live?performance.now()/1000:v.currentTime;
-    if(v.readyState>=2&&!document.hidden&&t!==r.t){
-      r.t=t;let lm=null;onPose=x=>lm=x;
+    if(!r.sw&&v.readyState>=2&&!document.hidden&&t!==r.t){
+      r.t=t;let lm=null;onPose=(x,img)=>{lm=x;if(!r.sw)keep(img||v)};
       try{await pose.send({image:v})}catch(e){if(run===r){console.error(e);close();say('ตัวจับท่าทางหยุดทำงาน กรุณาปิดแท็บอื่นแล้วลองใหม่')}return}
-      if(run!==r)return;step(r,lm,t);
+      if(run!==r)return;if(!r.sw)step(r,lm,t);
     }
     await new Promise(q=>requestAnimationFrame(q));
   }
@@ -226,24 +296,25 @@ async function loop(r){
 const see=(lm,a)=>a.every(i=>lm[i].visibility>.5&&lm[i].x>-.02&&lm[i].x<1.02&&lm[i].y>-.02&&lm[i].y<1.02);
 function step(r,lm,t){
   const[g,w,h]=fit($('c')),vw=v.videoWidth,vh=v.videoHeight,s=Math.min(w/vw,h/vh);
+  paint(g,lm,(w-vw*s)/2,(h-vh*s)/2,vw*s,vh*s);
   if(lm)bones(g,lm,p=>({x:(w-vw*s)/2+p.x*vw*s,y:(h-vh*s)/2+p.y*vh*s}),Math.max(7,Math.min(vw,vh)*s*.017));
   const full=lm&&see(lm,[0,11,12,23,24,27,28]),torso=lm&&see(lm,[11,12,23,24]);
   if(r.state==='ready'){
     if(!full){r.c0=null;tell(lm?'ถอยหลังอีกนิด ให้เห็นถึงเท้า':'ยืนให้กล้องเห็นทั้งตัว')}
     else{r.c0??=t;const n=3-Math.floor(t-r.c0);if(n>0){if(n!==r.n){r.n=n;beep()}tell(String(n),1)}else{r.state='go';r.t0=t;beep(990,.4);tell('เริ่มรำ')}}
   }else if(r.state==='go'){
-    if(torso){r.miss=null;r.e.update(lm,vw,vh,t);if(!r.t0||t-r.t0>1.5)tell(full?'':'เห็นไม่ครบทั้งตัว ผลอาจต่ำกว่าจริง')}
+    if(torso){r.miss=null;r.e.update(lm,vw,vh,t);if((!r.t0||t-r.t0>1.5)&&!(performance.now()-r.note<2500))tell(full?'':'เห็นไม่ครบทั้งตัว ผลอาจต่ำกว่าจริง')}
     else{r.miss??=t;r.e.reset();if(t-r.miss>1)tell('มองไม่เห็นผู้รำ หยุดนับชั่วคราว')}
     hud(r);if(r.goal&&r.live&&r.e.active>=r.goal){beep(990,.6);finish()}
   }
 }
 function hud(r){const e=r.e;$('lk').textContent=e.kcal.toFixed(1);$('lt').textContent=mmss(e.active);$('lm').textContent=e.met.toFixed(1)+' MET';$('ls').textContent=MOVES[e.p.move].c+' '+e.count+' ครั้ง';const gs=''+e.p.move+(Math.floor(e.active/2)%4+1)+'.jpg';if($('guide').getAttribute('src')!==gs)$('guide').src=gs;$('prog').style.width=(r.live?(r.goal?Math.min(100,e.active/r.goal*100):0):(v.currentTime/v.duration*100||0))+'%'}
-function close(){const r=run;run=null;onPose=null;r?.stream?.getTracks().forEach(t=>t.stop());r?.lock?.release?.().catch(()=>{});v.pause();v.srcObject=null;v.onended=v.onerror=null;$('live').hidden=true;document.body.style.overflow=''}
+function close(){const r=run;run=null;onPose=null;r?.stream?.getTracks().forEach(t=>t.stop());r?.lock?.release?.().catch(()=>{});v.pause();v.srcObject=null;v.onended=v.onerror=null;$('live').hidden=$('flip').hidden=true;document.body.style.overflow=''}
 function finish(){
   const r=run;close();if(!r)return;const e=r.e;
   if(e.active<3){say(r.state==='go'?'จับท่ารำได้ไม่ถึง 3 วินาที ลองจัดให้เห็นทั้งตัวแล้วเริ่มใหม่':'');return}
   const o={at:Date.now(),m:r.p.move,name:r.p.name,kg:r.p.weight,s:e.active,k:e.kcal,mv:e.moveKcal,met:e.avgMet,sw:e.count,work:{...e.work},ser:e.series.length?e.series.slice():[e.avgMet]};
-  const all=[o,...store.get('ram-log',[])].slice(0,50);store.set('ram-log',all);result(o);hist(all);$('res').scrollIntoView({behavior:still?'auto':'smooth'});$('res').focus({preventScroll:true});
+  const all=[o,...store.get('ram-log',[])].slice(0,300);store.set('ram-log',all);today();result(o);hist(all);$('res').scrollIntoView({behavior:still?'auto':'smooth'});$('res').focus({preventScroll:true});
 }
 const level=m=>m<3?'เบา':m<6?'ปานกลาง':'หนัก';let last;
 function result(o){
@@ -262,10 +333,11 @@ $('set').addEventListener('submit',e=>{e.preventDefault();start()});
 $('pick').addEventListener('click',()=>{if($('set').reportValidity())$('file').click()});
 $('file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)start(f)});
 $('stop').addEventListener('click',finish);
+$('flip').addEventListener('click',flip);
 $('bone').addEventListener('click',()=>{$('bone').textContent=$('live').classList.toggle('bones')?'แสดงภาพจริง':'ซ่อนภาพจริง'});
 $('again').addEventListener('click',()=>start());
 $('other').addEventListener('click',()=>$('moves').scrollIntoView({behavior:still?'auto':'smooth'}));
-let sure;$('clear').addEventListener('click',()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('clear').textContent='ล้างประวัติ'},4000);$('clear').textContent='กดอีกครั้งเพื่อล้างทั้งหมด';return}clearTimeout(sure);sure=0;$('clear').textContent='ล้างประวัติ';store.set('ram-log',[]);hist([])});
+let armed;$('clear').addEventListener('click',()=>{if(!armed){armed=setTimeout(()=>{armed=0;$('clear').textContent='ล้างประวัติ'},4000);$('clear').textContent='กดอีกครั้งเพื่อล้างทั้งหมด';return}clearTimeout(armed);armed=0;$('clear').textContent='ล้างประวัติ';store.set('ram-log',[]);hist([]);today()});
 $('copy').addEventListener('click',async()=>{const o=last,t=`ผล${MV(o).n}${o.name?' '+o.name:''} ${new Date(o.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}\nเวลา ${mmss(o.s)} นาที\nพลังงานประมาณ ${o.k.toFixed(1)} กิโลแคลอรี (เฉลี่ย ${o.met.toFixed(1)} MET)\n${MV(o).c} ${o.sw} ครั้ง`;try{await navigator.clipboard.writeText(t);$('copy').textContent='คัดลอกแล้ว'}catch{$('copy').textContent='คัดลอกไม่ได้ในเครื่องนี้'}setTimeout(()=>$('copy').textContent='คัดลอกผล',2500)});
 addEventListener('pagehide',()=>run&&close());
 }
