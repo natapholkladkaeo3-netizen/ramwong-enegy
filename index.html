@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>รำวงวัดพลังงาน</title>
+<meta name="claude:search" content="เว็บแอพภาษาไทยที่ใช้กล้องโทรศัพท์เลือกท่ารำวงได้ 5 ท่า จับท่าเป็นโครงร่าง skeleton แบบเรียลไทม์ แล้วประเมินพลังงานที่ใช้เป็นกิโลแคลอรี ค่า MET และจำนวนครั้งของแต่ละท่า ใช้กล้องสดหรือเลือกวิดีโอก็ได้ มีประวัติการรำ หน้าตาสีชมพูม่วงแบบโปสเตอร์รำวงเพื่อสุขภาพ Pose tracking dance calorie counter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+:root{--pink:#d81b6e;--deep:#3a0f52;--plum:#6d1f86;--sash:#ffd84d;--bone:#22e6ee;--joint:#1673ff;--ink:#2b1038;--pale:#ffe6f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,.num,button,.btn{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;line-height:1.25;margin:0}
+h2{font-size:28px}p{margin:0;max-width:65ch}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,.btn{font-size:18px;min-height:52px;padding:10px 22px;border:0;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.go{background:var(--sash);color:var(--ink)}.alt{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+:focus-visible{outline:3px solid var(--joint);outline-offset:3px}
+input,select{font:inherit;width:100%;min-height:50px;padding:8px 12px;border:2px solid #cda6d8;border-radius:12px;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{background:var(--pink);color:#fff;padding-block:clamp(20px,3vw,44px)}
+#top .in{display:grid;gap:24px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+#top h1{font-size:clamp(32px,5vw,50px)}#top header{display:grid;gap:8px;margin-bottom:18px}
+#show{background:var(--deep);border-radius:24px;position:relative;overflow:hidden;min-height:400px}
+#show canvas{position:absolute;inset:0;width:100%;height:100%}#show small{position:absolute;left:18px;bottom:12px;font-size:14px;color:#ecd6f5}
+#set{background:#fff;color:var(--ink);border-radius:24px;padding:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#set label{display:grid;gap:3px;font-weight:500;font-size:16px}#set .w{grid-column:1/-1}
+#set .go{font-size:22px;min-height:64px}#msg{background:var(--pale);border-radius:12px;padding:10px 14px}
+#set small{font-size:14px;line-height:1.5}
+#moves{grid-column:1/-1;font:500 22px/1.4 Mitr,sans-serif;display:grid;gap:6px;max-width:560px}#move{font-size:22px;min-height:62px;border:0;border-radius:14px;padding-inline:16px}
+#top :focus-visible{outline-color:#fff}#set :focus-visible{outline-color:var(--joint)}
+@media(max-width:800px){#top .in{grid-template-columns:minmax(0,1fr)}#show{min-height:300px}}
+</style>
+<section class="band" id="top"><div class="in">
+  <header style="grid-column:1/-1;margin:0"><h1>รำวงวัดพลังงาน</h1><p>เลือกท่า ตั้งโทรศัพท์ให้เห็นทั้งตัว แล้วรำได้เลย แอพจับโครงร่างและคำนวณพลังงานที่ใช้ให้ทันที</p></header>
+  <label id="moves">เลือกท่ารำ<select id="move"><option value="wai">ท่าไหว้สวัสดี</option><option value="sway">ท่ารำส่ายมือ</option><option value="powder">ท่าชักแป้งผัดหน้า</option><option value="lift">ท่ารำยกแขน</option><option value="la">ท่ารำลา</option></select></label>
+  <div style="display:flex;flex-direction:column">
+    <div id="show" style="flex:1"><canvas id="demo" role="img" aria-label="โครงร่างตัวอย่างของท่าที่เลือก"></canvas><small id="dn"></small></div>
+  </div>
+  <form id="set">
+    <label class="w">ชื่อผู้รำ (ไม่ใส่ก็ได้)<input id="name" autocomplete="off" maxlength="60"></label>
+    <label>น้ำหนัก (กก.)<input id="weight" type="number" inputmode="decimal" min="25" max="200" step="0.1" value="58" required></label>
+    <label>ส่วนสูง (ซม.)<input id="height" type="number" inputmode="decimal" min="100" max="210" step="0.1" value="155" required></label>
+    <label>อายุ (ปี)<input id="age" type="number" inputmode="numeric" min="10" max="110" value="65" required></label>
+    <label>เพศ<select id="sex"><option value="f">หญิง</option><option value="m">ชาย</option></select></label>
+    <label>รำนาน<select id="goal"><option value="30">30 วินาที</option><option value="60">1 นาที</option><option value="120" selected>2 นาที</option><option value="300">5 นาที</option><option value="600">10 นาที</option><option value="1800">30 นาที</option><option value="0">จนกว่าจะกดหยุด</option></select></label>
+    <label>กล้อง<select id="cam"><option value="user">กล้องหน้า</option><option value="environment">กล้องหลัง</option></select></label>
+    <small class="w">ตัวเลขที่ใส่ไว้เป็นตัวอย่าง แก้เป็นของผู้รำก่อนเริ่ม เพราะมีผลต่อผลคำนวณ</small>
+    <p class="w" id="msg" role="status" hidden></p>
+    <button class="go w" type="submit">เปิดกล้อง เริ่มรำ</button>
+    <button class="alt w" type="button" id="pick">ถ่ายหรือเลือกวิดีโอแทน</button>
+    <input type="file" id="file" accept="video/*" hidden aria-label="เลือกวิดีโอ">
+    <small class="w">ภาพประมวลผลในเครื่องนี้เท่านั้น ไม่ส่งออกและไม่บันทึกภาพ</small>
+  </form>
+</div></section>
+
+<style>
+#res{background:var(--sash)}#res .in{display:grid;gap:22px}
+#big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#big .num{font-size:clamp(72px,16vw,132px);line-height:1}#big span{font-size:24px}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}#facts b{display:block;font:500 30px/1.2 Mitr,sans-serif}
+#res .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+#bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:2px solid var(--ink);position:relative}#bars i{flex:1;background:var(--plum);border-radius:3px 3px 0 0;max-width:36px}
+#bars hr{color:var(--ink);position:absolute;left:0;right:0;margin:0;border:0;border-top:2px dashed var(--pink);overflow:visible}#bars hr::after{content:"3 MET ระดับปานกลาง";position:absolute;right:0;bottom:2px;font-size:13px;background:var(--sash)}
+.part{display:grid;grid-template-columns:64px 1fr 48px;gap:10px;align-items:center;margin:10px 0}.part i{display:block;height:22px;background:var(--pink);border-radius:5px;min-width:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section class="band" id="res" hidden tabindex="-1" aria-label="ผลการรำ"><div class="in">
+  <div><h2 id="who"></h2><div id="big"><span class="num" id="rk"></span><span>กิโลแคลอรี (ค่าประมาณ)</span></div><p id="say"></p></div>
+  <div id="facts"></div>
+  <div class="two"><div><h3>ความหนักตลอดการรำ</h3><div id="bars"></div><small id="barn"></small></div><div><h3>งานที่แต่ละส่วนของร่างกายทำ</h3><div id="parts"></div></div></div>
+  <p id="ref"></p>
+  <div class="row"><button class="btn" style="background:var(--plum);color:#fff" id="again">รำอีกครั้ง</button><button class="alt" id="other">เลือกท่าอื่น</button><button class="alt" id="copy">คัดลอกผล</button></div>
+</div></section>
+
+<style>
+#steps{background:var(--pale)}#strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+figure{margin:0;background:#fff;border-radius:18px;overflow:hidden}figure img{display:block;width:100%}figcaption{padding:12px 16px 16px;font-weight:500}
+#info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:24px}#info ul{margin:6px 0 0;padding-left:20px}#dur{font:500 28px/1.4 Mitr,sans-serif;color:var(--pink)}
+@media(max-width:800px){#strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figcaption{padding:8px 12px 12px;line-height:1.4}}
+</style>
+<section class="band" id="steps"><div class="in"><h2 id="mt"></h2><div id="strip"></div>
+  <div id="info"><div><h3>ประโยชน์</h3><ul id="good"></ul></div><div><h3>ข้อแนะนำ</h3><ul id="tips"></ul></div><div><h3>ทำต่อเนื่อง</h3><p id="dur"></p></div></div></div></section>
+
+<style>
+#how .in{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}#how ul{padding-left:20px;margin:10px 0}#how li{margin:6px 0}
+#hist table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}#hist th,#hist td{text-align:left;padding:10px 6px;border-bottom:1px solid #e3c9ea}#hist th{font-weight:500}#hist td:nth-child(n+3),#hist th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+details{border-top:2px solid var(--pale);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+<section class="band" id="how"><div class="in">
+  <div id="hist"><h2>ประวัติการรำ</h2><p id="none">ยังไม่มีประวัติ รำจบแล้วผลจะเก็บไว้ในเครื่องนี้</p>
+    <table hidden><thead><tr><th>วันที่</th><th>ผู้รำ / ท่า</th><th>เวลา</th><th>kcal</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button class="alt" id="clear" hidden>ล้างประวัติ</button></div></div>
+  <div><h2>ให้ได้ผลแม่นและปลอดภัย</h2><ul>
+    <li>วางโทรศัพท์บนขาตั้งให้นิ่ง ห่างประมาณ 2–3 เมตร เห็นตั้งแต่ศีรษะถึงเท้า</li>
+    <li>ให้มีผู้รำคนเดียวในภาพ แสงสว่างพอ และหันหน้าเข้ากล้อง</li>
+    <li>หยุดทันทีถ้าเวียนศีรษะ เจ็บหน้าอก หรือหายใจไม่ทัน มีราวหรือเก้าอี้ให้จับใกล้ตัว</li></ul>
+    <details><summary>คำนวณอย่างไร</summary><p>พลังงานรวม = พลังงานขณะยืน + พลังงานจากการเคลื่อนไหว</p><ul>
+      <li>ขณะยืน: 1.3 เท่าของอัตราเผาผลาญขณะพัก (สูตร Mifflin-St Jeor จากน้ำหนัก ส่วนสูง อายุ เพศ)</li>
+      <li>การเคลื่อนไหว: หางานที่ใช้ยกและเร่งแขน ขา ลำตัว จากตำแหน่งข้อต่อและมวลแต่ละส่วน แล้วหารด้วยประสิทธิภาพของกล้ามเนื้อ (ยก 25% ผ่อนลง 120%)</li>
+      <li>กล้องเห็นเฉพาะระนาบภาพ จึงไม่นับการขยับเข้า-ออกจากกล้องและแรงเกร็งค้าง ค่าที่ได้จึงมักต่ำกว่าจริง</li></ul>
+      <p>สูตรนี้ยังไม่ได้ทดสอบเทียบกับเครื่องวัดก๊าซหายใจ ใช้ดูแนวโน้มและเปรียบเทียบแต่ละครั้ง ไม่ใช้วินิจฉัยหรือกำหนดการรักษา</p></details>
+    <details><summary>ปรับเทียบและความละเอียด</summary><div style="display:grid;gap:12px;padding-top:8px">
+      <label>ตัวคูณพลังงานจากการเคลื่อนไหว (ปกติ 1)<input id="cal" type="number" min="0.3" max="5" step="0.1" value="1" inputmode="decimal"></label>
+      <label>โมเดลจับท่าทาง<select id="model"><option value="0">เร็ว (เหมาะกับโทรศัพท์ทั่วไป)</option><option value="1">ละเอียด (เครื่องแรง)</option></select></label></div></details></div>
+</div></section>
+
+<style>
+#live{position:fixed;inset:0;z-index:20;background:#1b0628;color:#fff;overflow:hidden}
+#live video,#live canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#live.mir video,#live.mir canvas{transform:scaleX(-1)}#live.bones video{opacity:0}
+#hud{position:absolute;inset:0 0 auto;padding:12px 16px 40px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:linear-gradient(#1b0628e6,#1b062800)}
+#hud .num{font-size:clamp(56px,15vw,120px);line-height:1;font-variant-numeric:tabular-nums}#hud div div{font-size:clamp(18px,4vw,26px)}#hud .r{text-align:right;font-variant-numeric:tabular-nums}#hud .r b{font:500 clamp(28px,7vw,52px)/1.15 Mitr,sans-serif}
+#tell{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);text-align:center;font:500 clamp(26px,6vw,48px)/1.3 Mitr,sans-serif;text-shadow:0 2px 12px #000;pointer-events:none}#tell.n{font-size:160px}
+#ctl{position:absolute;inset:auto 0 0;padding:30px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:linear-gradient(#1b062800,#1b0628e6)}#ctl .btn{background:#ffffff2b;color:#fff}#ctl #stop{background:var(--sash);color:var(--ink);padding-inline:36px}
+#guide{position:absolute;left:16px;bottom:108px;width:clamp(84px,13vw,150px);border-radius:12px;border:3px solid #fff}#live #hud #ln{font-size:18px;color:var(--sash)}
+#prog{position:absolute;left:0;bottom:0;height:8px;background:var(--bone);width:0}
+</style>
+<div id="live" hidden role="dialog" aria-label="กำลังจับท่ารำ"><video id="v" playsinline muted></video><canvas id="c"></canvas>
+  <div id="hud"><div><span class="num" id="lk">0.0</span><div>กิโลแคลอรี</div><div id="ln"></div></div><div class="r"><b id="lt">0:00</b><div id="lm">0.0 MET</div><div id="ls"></div></div></div>
+  <img id="guide" alt=""><div id="tell" role="status"></div>
+  <div id="ctl"><button class="btn" id="bone">ซ่อนภาพจริง</button><button id="stop">หยุดและดูผล</button></div><div id="prog"></div></div>
+
+<script src="energy.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),F=['move','name','weight','height','age','sex','goal','cam','cal','model'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const saved=store.get('ram-set',{});for(const f of F){if(saved[f]!=null)$(f).value=saved[f];$(f).addEventListener('input',()=>store.set('ram-set',Object.fromEntries(F.map(k=>[k,$(k).value]))))}
+const MOVES={
+ wai:{n:'ท่าไหว้สวัสดี',c:'ก้าวเท้า',s:['ยืนตัวตรง ยิ้มแย้มแจ่มใส','ยกมือไหว้ระดับอก','ก้าวเท้าสลับซ้าย-ขวา พร้อมคงท่าไหว้','ทำซ้ำต่อเนื่องอย่างสม่ำเสมอ'],g:['อบอุ่นร่างกาย','เสริมการทรงตัว','ฝึกการเคลื่อนไหวแขนและขา'],t:['ก้าวเท้าสั้น ๆ ตามจังหวะ','ยิ้มแย้ม ทำอย่างผ่อนคลาย','เหมาะสำหรับทุกวัย'],d:'1–2 นาที',goal:120},
+ sway:{n:'ท่ารำส่ายมือ',c:'ส่ายมือ',s:['ยืนตัวตรง กางแขนออกด้านข้าง','ส่ายมือไปทางซ้าย พร้อมก้าวเท้าซ้าย','ส่ายมือไปทางขวา พร้อมก้าวเท้าขวา','ทำสลับซ้าย-ขวา อย่างต่อเนื่อง'],g:['บริหารไหล่และแขน','เพิ่มความยืดหยุ่นของข้อต่อ','ช่วยให้เลือดไหลเวียนดี'],t:['ส่ายมืออย่างนุ่มนวล ไม่เกร็ง','ก้าวเท้าสลับซ้าย-ขวา ตามจังหวะ','ยิ้มแย้ม สนุกสนาน'],d:'1–2 นาที',goal:120},
+ powder:{n:'ท่าชักแป้งผัดหน้า',c:'ชักแป้ง',s:['ยืนตัวตรง กางแขนระดับอก','ยกมือข้างขวา ชักแป้งเข้าหาหน้า','ยกมือข้างซ้าย ชักแป้งเข้าหาหน้า','สลับซ้าย-ขวา อย่างต่อเนื่อง'],g:['บริหารไหล่และแขน','เพิ่มความยืดหยุ่นของข้อต่อ','ช่วยให้เลือดไหลเวียนดี'],t:['ชักแป้งอย่างนุ่มนวล ไม่เกร็ง','ก้าวเท้าสลับซ้าย-ขวา ตามจังหวะ','ยิ้มแย้ม สนุกสนาน'],d:'1–2 นาที',goal:120},
+ lift:{n:'ท่ารำยกแขน',c:'ยกแขน',s:['ยืนตัวตรง แขนแนบลำตัว','ยกแขนขึ้นระดับไหล่','ยกแขนสูงขึ้นเหนือศีรษะ','ลดแขนลงอย่างนุ่มนวล'],g:['บริหารไหล่และแขน','เพิ่มความยืดหยุ่นของข้อต่อ','ช่วยให้เลือดไหลเวียนดี'],t:['ยกแขนอย่างนุ่มนวล ไม่เกร็ง','ก้าวเท้าสลับซ้าย-ขวา ตามจังหวะ','ยิ้มแย้ม สนุกสนาน'],d:'1–2 นาที',goal:120},
+ la:{n:'ท่ารำลา',c:'ไหว้ลา',s:['ก้าวเท้าช้า ๆ ยกแขนในท่ารำ','ค่อย ๆ ลดแขนลงอย่างนุ่มนวล','ยกมือไหว้ระดับอก','ก้มศีรษะเล็กน้อย จบด้วยท่าไหว้'],g:['ผ่อนคลายกล้ามเนื้อ','สงบจิตใจ','สรุปกิจกรรมรำวงอย่างสวยงาม'],t:['เคลื่อนไหวช้า ๆ อย่างนุ่มนวล','หายใจเข้า-ออกลึก ๆ','ยิ้มแย้มและผ่อนคลาย'],d:'30–60 วินาที',goal:60}};
+if(!MOVES[$('move').value])$('move').value='wai';
+const mv=()=>$('move').value,MV=o=>MOVES[o.m]||MOVES.sway;
+function show(){const k=mv(),m=MOVES[k],li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  $('dn').textContent='ตัวอย่าง'+m.n;$('mt').textContent=m.n;$('strip').innerHTML=m.s.map((x,i)=>`<figure><img src="${k}${i+1}.jpg" alt="ภาพขั้นที่ ${i+1}"><figcaption>${i+1}. ${x}</figcaption></figure>`).join('');$('good').innerHTML=li(m.g);$('tips').innerHTML=li(m.t);$('dur').textContent='ประมาณ '+m.d}
+show();
+$('move').addEventListener('change',()=>{$('goal').value=MOVES[mv()].goal;$('goal').dispatchEvent(new Event('input'));show();if(still)demo(0)});
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* วาดโครงร่าง: เส้นฟ้า ข้อต่อน้ำเงินขอบขาว */
+const LINES=[[11,12],[11,13],[13,15],[15,19],[12,14],[14,16],[16,20],[23,24],[23,25],[25,27],[27,31],[24,26],[26,28],[28,32]],JOINTS=[[11,1],[12,1],[13,.8],[14,.8],[15,.8],[16,.8],[23,1],[24,1],[25,1],[26,1],[27,.8],[28,.8]];
+function bones(g,lm,map,r){
+  const ok=i=>(lm[i].visibility??1)>.5,P=i=>map(lm[i]),m=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  g.lineCap='round';g.strokeStyle='#22e6ee';g.lineWidth=r*.55;
+  const ln=(a,b)=>{g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()};
+  for(const[a,b]of LINES)if(ok(a)&&ok(b))ln(P(a),P(b));
+  if([11,12,23,24].every(ok))ln(m(P(11),P(12)),m(P(23),P(24)));
+  if(ok(0)&&ok(11)&&ok(12)){const n=m(P(11),P(12)),h=P(0),R=Math.hypot(P(11).x-P(12).x,P(11).y-P(12).y)*.33;g.beginPath();g.arc(h.x,h.y,R,0,7);g.stroke();const d=Math.hypot(n.x-h.x,n.y-h.y)||1;ln(n,{x:h.x+(n.x-h.x)*R/d,y:h.y+(n.y-h.y)*R/d})}
+  for(const[i,k]of JOINTS)if(ok(i)){const p=P(i);for(const[c,f]of[['#1673ff',1],['#fff',.72],['#1673ff',.42]]){g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,r*k*f,0,7);g.fill()}}
+}
+function fit(cv){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.clearRect(0,0,w,h);return[g,w,h]}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function demo(ms){
+  if($('live').hidden){const[g,w,h]=fit($('demo')),s=Math.min(w*1.15,h*1.02),t=still?1:ms/1000,at=p=>({x:w/2+(p.x-.5)*s,y:h*.5+(p.y-.53)*s});
+    g.fillStyle='#542070';g.beginPath();g.ellipse(w/2,h*.5+.41*s,s*.3,s*.035,0,0,7);g.fill();
+    if(!still)for(let k=5;k;k--){g.globalAlpha=.16-.025*k;g.strokeStyle='#ff6fae';g.lineWidth=s*.02;g.lineCap='round';const q=demoPose(t-k*.12,mv());for(const[a,b]of[[11,13],[13,15],[15,19],[12,14],[14,16],[16,20]]){const A=at(q[a]),B=at(q[b]);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()}}
+    g.globalAlpha=1;bones(g,demoPose(t,mv()),at,s*.021)}
+  if(!still)requestAnimationFrame(demo)}
+requestAnimationFrame(demo);if(still)addEventListener('resize',()=>demo(0));
+
+/* โหลดโมเดล พร้อมบอกความคืบหน้า */
+let pose,poseModel,onPose;
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('โหลดไฟล์ไม่สำเร็จ'));document.head.append(s)});
+const big={'pose_solution_simd_wasm_bin.wasm':6.1,'pose_solution_packed_assets.data':3.0};
+async function load(tell){
+  const m=+$('model').value;
+  if(!pose){
+    const list={...big,[m?'pose_landmark_full.tflite':'pose_landmark_lite.tflite']:m?6.4:2.8},all=Object.values(list).reduce((a,b)=>a+b);let got=0;
+    tell('กำลังโหลดตัวจับท่าทาง');
+    await Promise.all(Object.keys(list).map(async f=>{const r=await fetch(''+f);if(!r.ok)throw Error('โหลดโมเดลไม่สำเร็จ');const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;tell('กำลังโหลดตัวจับท่าทาง '+Math.min(got/1e6,all).toFixed(1)+' จาก '+all.toFixed(1)+' MB')}}));
+    if(!window.Pose)await script('pose.js');
+    pose=new Pose({locateFile:f=>''+f});pose.onResults(r=>onPose&&onPose(r.poseLandmarks));
+  }
+  if(poseModel!==m){pose.setOptions({modelComplexity:m,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.6,minTrackingConfidence:.6});poseModel=m}
+  tell('กำลังเตรียมตัวจับท่าทาง');await pose.initialize();
+}
+
+/* รอบการรำ */
+let run=null,ac=null,url=null;
+const v=$('v');
+const beep=(f=660,d=.15)=>{try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const tell=(t,n)=>{if($('tell').textContent!==t)$('tell').textContent=t;$('tell').className=n?'n':''};
+const person=()=>({move:mv(),name:$('name').value.trim(),weight:+$('weight').value,height:+$('height').value,age:+$('age').value,sex:$('sex').value,cal:Math.min(5,Math.max(.3,+$('cal').value||1))});
+async function start(file){
+  if(run||!$('set').reportValidity())return;
+  say('');const r=run={p:person(),goal:+$('goal').value,live:!file,state:'load',file};r.e=new Energy(r.p);
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+  $('live').hidden=false;document.body.style.overflow='hidden';$('live').className=(!file&&$('cam').value==='user'?'mir':'');$('bone').textContent='ซ่อนภาพจริง';$('ln').textContent=MOVES[mv()].n;hud(r);tell(file?'กำลังเปิดวิดีโอ':'กำลังเปิดกล้อง');
+  try{
+    if(file){if(url)URL.revokeObjectURL(url);v.srcObject=null;v.src=url=URL.createObjectURL(file);await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(Error('เปิดวิดีโอนี้ไม่ได้ ลองไฟล์ MP4'));v.load()})}
+    else{
+      if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotAllowedError'});
+      r.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:$('cam').value,width:{ideal:960},height:{ideal:720}}});
+      if(run!==r){r.stream.getTracks().forEach(t=>t.stop());return}
+      v.removeAttribute('src');v.srcObject=r.stream;await v.play();
+      r.stream.getVideoTracks()[0].onended=()=>run===r&&finish();
+    }
+    await load(t=>run===r&&tell(t));if(run!==r)return;
+    try{r.lock=await navigator.wakeLock?.request('screen')}catch{}
+    if(file){r.state='go';tell('');v.onended=()=>run===r&&finish();await v.play()}else r.state='ready';
+    loop(r);
+  }catch(e){
+    if(run!==r)return;close();
+    say(e.name==='NotAllowedError'||e.name==='SecurityError'?'เปิดกล้องไม่ได้ กรุณากดอนุญาตให้ใช้กล้อง ถ้าเปิดอยู่ในแอพอื่น ให้เปิดลิงก์นี้ใน Chrome หรือ Safari หรือกดปุ่ม “ถ่ายหรือเลือกวิดีโอแทน”':e.name==='NotFoundError'||e.name==='OverconstrainedError'?'ไม่พบกล้องในเครื่องนี้ ใช้ “ถ่ายหรือเลือกวิดีโอแทน” ได้':e.name==='NotReadableError'?'กล้องถูกแอพอื่นใช้อยู่ ปิดแอพนั้นแล้วลองใหม่':(e.message||'เริ่มไม่สำเร็จ')+' กรุณาลองใหม่อีกครั้ง');$('msg').scrollIntoView({block:'center'});
+  }
+}
+async function loop(r){
+  while(run===r){
+    const t=r.live?performance.now()/1000:v.currentTime;
+    if(v.readyState>=2&&!document.hidden&&t!==r.t){
+      r.t=t;let lm=null;onPose=x=>lm=x;
+      try{await pose.send({image:v})}catch(e){if(run===r){console.error(e);close();say('ตัวจับท่าทางหยุดทำงาน กรุณาปิดแท็บอื่นแล้วลองใหม่')}return}
+      if(run!==r)return;step(r,lm,t);
+    }
+    await new Promise(q=>requestAnimationFrame(q));
+  }
+}
+const see=(lm,a)=>a.every(i=>lm[i].visibility>.5&&lm[i].x>-.02&&lm[i].x<1.02&&lm[i].y>-.02&&lm[i].y<1.02);
+function step(r,lm,t){
+  const[g,w,h]=fit($('c')),vw=v.videoWidth,vh=v.videoHeight,s=Math.min(w/vw,h/vh);
+  if(lm)bones(g,lm,p=>({x:(w-vw*s)/2+p.x*vw*s,y:(h-vh*s)/2+p.y*vh*s}),Math.max(7,Math.min(vw,vh)*s*.017));
+  const full=lm&&see(lm,[0,11,12,23,24,27,28]),torso=lm&&see(lm,[11,12,23,24]);
+  if(r.state==='ready'){
+    if(!full){r.c0=null;tell(lm?'ถอยหลังอีกนิด ให้เห็นถึงเท้า':'ยืนให้กล้องเห็นทั้งตัว')}
+    else{r.c0??=t;const n=3-Math.floor(t-r.c0);if(n>0){if(n!==r.n){r.n=n;beep()}tell(String(n),1)}else{r.state='go';r.t0=t;beep(990,.4);tell('เริ่มรำ')}}
+  }else if(r.state==='go'){
+    if(torso){r.miss=null;r.e.update(lm,vw,vh,t);if(!r.t0||t-r.t0>1.5)tell(full?'':'เห็นไม่ครบทั้งตัว ผลอาจต่ำกว่าจริง')}
+    else{r.miss??=t;r.e.reset();if(t-r.miss>1)tell('มองไม่เห็นผู้รำ หยุดนับชั่วคราว')}
+    hud(r);if(r.goal&&r.live&&r.e.active>=r.goal){beep(990,.6);finish()}
+  }
+}
+function hud(r){const e=r.e;$('lk').textContent=e.kcal.toFixed(1);$('lt').textContent=mmss(e.active);$('lm').textContent=e.met.toFixed(1)+' MET';$('ls').textContent=MOVES[e.p.move].c+' '+e.count+' ครั้ง';const gs=''+e.p.move+(Math.floor(e.active/2)%4+1)+'.jpg';if($('guide').getAttribute('src')!==gs)$('guide').src=gs;$('prog').style.width=(r.live?(r.goal?Math.min(100,e.active/r.goal*100):0):(v.currentTime/v.duration*100||0))+'%'}
+function close(){const r=run;run=null;onPose=null;r?.stream?.getTracks().forEach(t=>t.stop());r?.lock?.release?.().catch(()=>{});v.pause();v.srcObject=null;v.onended=v.onerror=null;$('live').hidden=true;document.body.style.overflow=''}
+function finish(){
+  const r=run;close();if(!r)return;const e=r.e;
+  if(e.active<3){say(r.state==='go'?'จับท่ารำได้ไม่ถึง 3 วินาที ลองจัดให้เห็นทั้งตัวแล้วเริ่มใหม่':'');return}
+  const o={at:Date.now(),m:r.p.move,name:r.p.name,kg:r.p.weight,s:e.active,k:e.kcal,mv:e.moveKcal,met:e.avgMet,sw:e.count,work:{...e.work},ser:e.series.length?e.series.slice():[e.avgMet]};
+  const all=[o,...store.get('ram-log',[])].slice(0,50);store.set('ram-log',all);result(o);hist(all);$('res').scrollIntoView({behavior:still?'auto':'smooth'});$('res').focus({preventScroll:true});
+}
+const level=m=>m<3?'เบา':m<6?'ปานกลาง':'หนัก';let last;
+function result(o){
+  last=o;$('res').hidden=false;$('who').textContent='ผล'+MV(o).n+(o.name?' ของ '+o.name:'');$('rk').textContent=o.k.toFixed(1);
+  $('say').textContent='ในจำนวนนี้ '+o.mv.toFixed(1)+' กิโลแคลอรีมาจากการเคลื่อนไหว ที่เหลือคือพลังงานขณะยืน (คำนวณที่น้ำหนัก '+o.kg+' กก.)';
+  $('facts').innerHTML=[[mmss(o.s),'เวลาที่รำ (นาที)'],[o.met.toFixed(1),'MET เฉลี่ย ระดับ'+level(o.met)],[o.sw,'ครั้งที่'+MV(o).c],[(o.k/o.s*60).toFixed(1),'kcal ต่อนาที']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  const top=Math.max(4,...o.ser);let n=Math.ceil(o.ser.length/40),q=[];for(let i=0;i<o.ser.length;i+=n){const c=o.ser.slice(i,i+n);q.push(c.reduce((a,b)=>a+b)/c.length)}
+  $('bars').innerHTML=q.map(m=>`<i style="height:${m/top*100}%" title="${m.toFixed(1)} MET"></i>`).join('')+`<hr style="bottom:${3/top*100}%">`;$('barn').textContent='แต่ละแท่งคือ '+n*5+' วินาที';
+  const W=o.work,sum=W.arms+W.legs+W.trunk||1;$('parts').innerHTML=[['แขน','arms'],['ขา','legs'],['ลำตัว','trunk']].map(([t,k])=>`<div class="part"><span>${t}</span><span><i style="width:${W[k]/sum*100}%"></i></span><span>${Math.round(W[k]/sum*100)}%</span></div>`).join('');
+  $('ref').textContent='เทียบกับตารางมาตรฐาน: การเต้นรำพื้นเมือง/วัฒนธรรมทั่วไป 4.5 MET (2024 Adult Compendium) จะได้ '+(4.5*o.kg*o.s/3600).toFixed(1)+' กิโลแคลอรีในเวลาเท่ากัน ตารางนี้เป็นค่ากลางของการเต้นหลายแบบ ไม่ได้วัดจากรำวงไทยโดยตรง';
+}
+function hist(all){const has=all.length>0;$('none').hidden=has;$('clear').hidden=!has;document.querySelector('#hist table').hidden=!has;const b=document.querySelector('#hist tbody');b.replaceChildren(...all.slice(0,15).map(o=>{const tr=document.createElement('tr');for(const t of[new Date(o.at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),(o.name?o.name+' · ':'')+MV(o).n,mmss(o.s),o.k.toFixed(1)]){const d=document.createElement('td');d.textContent=t;tr.append(d)}return tr}))}
+hist(store.get('ram-log',[]));
+
+$('set').addEventListener('submit',e=>{e.preventDefault();start()});
+$('pick').addEventListener('click',()=>{if($('set').reportValidity())$('file').click()});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)start(f)});
+$('stop').addEventListener('click',finish);
+$('bone').addEventListener('click',()=>{$('bone').textContent=$('live').classList.toggle('bones')?'แสดงภาพจริง':'ซ่อนภาพจริง'});
+$('again').addEventListener('click',()=>start());
+$('other').addEventListener('click',()=>$('moves').scrollIntoView({behavior:still?'auto':'smooth'}));
+let sure;$('clear').addEventListener('click',()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('clear').textContent='ล้างประวัติ'},4000);$('clear').textContent='กดอีกครั้งเพื่อล้างทั้งหมด';return}clearTimeout(sure);sure=0;$('clear').textContent='ล้างประวัติ';store.set('ram-log',[]);hist([])});
+$('copy').addEventListener('click',async()=>{const o=last,t=`ผล${MV(o).n}${o.name?' '+o.name:''} ${new Date(o.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}\nเวลา ${mmss(o.s)} นาที\nพลังงานประมาณ ${o.k.toFixed(1)} กิโลแคลอรี (เฉลี่ย ${o.met.toFixed(1)} MET)\n${MV(o).c} ${o.sw} ครั้ง`;try{await navigator.clipboard.writeText(t);$('copy').textContent='คัดลอกแล้ว'}catch{$('copy').textContent='คัดลอกไม่ได้ในเครื่องนี้'}setTimeout(()=>$('copy').textContent='คัดลอกผล',2500)});
+addEventListener('pagehide',()=>run&&close());
+}
+</script>
+</body>
+</html>
